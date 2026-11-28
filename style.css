@@ -107,8 +107,8 @@ ol.pubs{list-style:none;padding:0;margin:0}
 .topic .related{font-size:15px;color:var(--soft)}
 
 /* Layout: alternating rows */
-.zigzag .topic{grid-template-columns:minmax(0,3fr) minmax(0,3fr)}
-.zigzag .topic:nth-child(even){grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.zigzag .topic{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.zigzag .topic:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .zigzag .topic:nth-child(even) img{order:2}
 
 /* Phones: image above text in both layouts */
