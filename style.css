@@ -180,7 +180,7 @@ nav .wrap, footer .wrap{max-width:1400px}
 .layout main .band{padding-left:0;padding-right:0}
 .layout main .wrap{max-width:none}
 
-.sidebar{position:sticky;top:80px;padding-top:clamp(28px,4vw,56px)}
+.sidebar{position:sticky;top:65px;padding-top:clamp(28px,4vw,56px)}
 .avatar{width:160px;height:160px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);font:700 40px "Red Hat Display",sans-serif;color:var(--soft)}
 .sidebar .name{font:700 22px/1.2 "Red Hat Display",sans-serif;margin-top:18px}
 .sidebar .title{color:var(--soft);font-size:15px;margin-top:4px}
