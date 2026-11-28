@@ -1,0 +1,201 @@
+/* ============================================================
+   COLOURS: change these lines to restyle the whole site
+   ============================================================ */
+:root{
+  --bg:    #ffffff;   /* page background            */
+  --ink:   #111111;   /* main text                  */
+  --soft:  #555555;   /* secondary text (venues, dates) */
+  --line:  #e5e5e5;   /* thin dividing lines        */
+  --panel: #fafafa;   /* very light boxes           */
+  --acc:   #1a4fd6;   /* links and highlights (use #111111 for all black) */
+  color-scheme: auto;
+}
+
+/* ============================================================
+   BASICS
+   ============================================================ */
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em;line-height:1.1;text-wrap:balance;margin:0;color:var(--ink)}
+h1{font-size:clamp(34px,4.5vw,48px);margin-bottom:12px}
+h2{font-size:clamp(26px,3vw,32px);margin-bottom:16px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:80ch}
+.wrap{max-width:1040px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+img{max-width:100%}
+
+
+/* ============================================================
+   MENU (filled in by menu.js)
+   ============================================================ */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding:10px max(5vw,16px)}
+nav .me{font:700 18px "Red Hat Display",sans-serif;color:var(--ink);text-decoration:none;margin-right:24px}
+nav a{color:var(--soft);text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a.current{color:var(--ink);border-bottom-color:var(--ink)}
+nav a.tut{border:1px solid var(--ink);border-radius:999px;padding:0 14px;min-height:36px;color:var(--ink)}
+nav a.tut.current{background:var(--ink);color:var(--bg)}
+
+/* ============================================================
+   HOME PAGE TOP
+   ============================================================ */
+
+.hero{text-align:center}
+.hero-img{width:100%;height:auto;border-radius:8px;display:block}
+.hero{border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.role{font-size:18px;color:var(--soft);margin-bottom:16px}
+.lead{font-size:18px}
+.photo{width:96px;height:96px;border-radius:50%;object-fit:cover;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font:700 28px "Red Hat Display";color:var(--soft);margin-bottom:20px}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:14px;color:var(--soft);margin-top:8px}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;font-weight:600;text-decoration:none;background:var(--ink);color:var(--bg);border:1px solid var(--ink)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:hover{opacity:.85}
+
+/* ============================================================
+   SECTIONS, CARDS, LISTS
+   ============================================================ */
+.alt-bg{background:var(--bg);border-block:1px solid var(--line)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.card{border-top:2px solid var(--ink);padding:16px 0 0}
+.card .q{font-style:italic;color:var(--ink);font-size:15.5px;margin-bottom:8px}
+.card p{font-size:15.5px;color:var(--soft)}
+.meth{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.meth span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--soft)}
+.side{display:grid;gap:28px;align-content:start}
+.note{border-left:2px solid var(--line);padding:4px 0 4px 18px;color:var(--soft);font-size:15px}
+
+/* Publications */
+ol.pubs{list-style:none;padding:0;margin:0}
+.pubs li{display:grid;grid-template-columns:4em minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.pubs .yr{font-weight:600;color:var(--soft);white-space:nowrap}
+.pubs .t{font-weight:600}
+.pubs .v{color:var(--soft);font-size:15px}
+.tag{font-size:12.5px;font-weight:500;border:1px solid var(--line);border-radius:4px;padding:1px 7px;margin-left:6px;white-space:nowrap;color:var(--soft)}
+
+/* Date / item lists (CV, talks, awards) */
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;font-size:15.5px;margin:0}
+.kv dt{font-weight:600;white-space:nowrap}
+.kv dd{margin:0;color:var(--soft)}
+
+/* Courses */
+.courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:6px}
+.course{border-left:2px solid var(--ink);padding:2px 0 2px 14px}
+.course b{display:block}
+.course span{color:var(--soft);font-size:15px}
+
+/* ============================================================
+   RESEARCH TOPICS (research.html)
+   ============================================================ */
+.topics{display:grid;gap:56px;margin-top:32px}
+.topic{display:grid;gap:32px;align-items:center}
+.topic img{width:100%;height:auto;display:block;border-radius:6px}
+.topic .q{font-style:italic;margin-bottom:8px}
+.topic .related{font-size:15px;color:var(--soft)}
+
+/* Layout: alternating rows */
+.zigzag .topic{grid-template-columns:minmax(0,3fr) minmax(0,3fr)}
+.zigzag .topic:nth-child(even){grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.zigzag .topic:nth-child(even) img{order:2}
+
+/* Phones: image above text in both layouts */
+@media(max-width:700px){
+  .zigzag .topic,.zigzag .topic:nth-child(even),.thumbs .topic{grid-template-columns:minmax(0,1fr)}
+  .zigzag .topic:nth-child(even) img{order:0}
+  .thumbs .topic img{max-width:240px}
+}
+
+/*=============================================================
+   PUBLICATIONS PAGE (publications.html)
+   ============================================================ */  
+/* Numbered publication list */
+.publist{padding-left:2.2em;margin:0 0 32px}
+.publist li{padding:10px 0 10px 6px;border-top:1px solid var(--line)}
+.publist li::marker{color:var(--soft);font-weight:600}
+.publist i{color:var(--ink)}
+
+/* ============================================================
+   PRESENTATIONS PAGE (presentations.html)
+   ============================================================ *//* Presentations list */
+/*unnumbered list of talks, with date on left and title on right */
+.talks{list-style:none;padding:0;margin:0 0 32px}
+.talks li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.talks .when{color:var(--soft);font-weight:600;white-space:nowrap}
+.talks .ttl{font-weight:600}
+.talks.wide li{grid-template-columns:8.5em minmax(0,1fr)}
+
+/* ============================================================
+   TUTORING PAGE
+   ============================================================ */
+.tut-hero{border-bottom:1px solid var(--line)}
+.tut-hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.back{display:inline-flex;min-height:44px;align-items:center;font-weight:600;text-decoration:none}
+.levels{display:grid;gap:0}
+.lvl{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:12px 0}
+.lvl b{font-family:"Red Hat Display"}
+.lvl span{color:var(--soft);font-size:15px;text-align:right}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.price{font:700 28px "Red Hat Display";color:var(--ink);white-space:nowrap}
+
+/* Contact form */
+form{display:grid;gap:14px;max-width:560px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px "Red Hat Text",sans-serif;padding:10px 12px;border:1px solid #bbbbbb;border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+button{font:600 16px "Red Hat Text";min-height:44px;border:0;border-radius:6px;background:var(--ink);color:var(--bg);padding:0 20px;cursor:pointer;justify-self:start}
+.ok{display:none;border:1px solid var(--line);border-radius:6px;padding:14px 18px}
+
+/* ============================================================
+   FOOTER (filled in by menu.js)
+   ============================================================ */
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14.5px;padding:28px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer a{color:var(--ink)}
+
+/* ============================================================
+   SMALLER SCREENS (tablets and phones)
+   ============================================================ */
+@media(max-width:900px){.grid3,.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:760px){.hero .wrap,.two,.tut-hero .wrap{grid-template-columns:minmax(0,1fr)}.fig{min-height:280px}}
+@media(max-width:600px){.grid3,.steps,.courses{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:0 16px}.lvl{flex-direction:column}.lvl span{text-align:left}}
+
+/* ============================================================
+   SIDEBAR LAYOUT (sidebar is added by menu.js)
+   ============================================================ */
+nav .wrap, footer .wrap{max-width:1400px}
+.layout{max-width:1400px;margin:0 auto;padding:0 max(5vw,16px);display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;align-items:start}
+.layout main .band{padding-left:0;padding-right:0}
+.layout main .wrap{max-width:none}
+
+.sidebar{position:sticky;top:80px;padding-top:clamp(28px,4vw,56px)}
+.avatar{width:160px;height:160px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);font:700 40px "Red Hat Display",sans-serif;color:var(--soft)}
+.sidebar .name{font:700 22px/1.2 "Red Hat Display",sans-serif;margin-top:18px}
+.sidebar .title{color:var(--soft);font-size:15px;margin-top:4px}
+.contact{list-style:none;padding:0;margin:20px 0 0;font-size:14.5px;border-top:1px solid var(--line)}
+.contact li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:baseline;padding:7px 0}
+.contact i{color:var(--soft);text-align:center}
+.contact a{color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.contact a:hover{text-decoration:underline}
+
+/* Tablets and phones: sidebar moves above the content */
+@media(max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0}
+  .sidebar{position:static;display:grid;grid-template-columns:88px minmax(0,1fr);gap:4px 18px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+  .avatar{width:88px;height:88px;font-size:26px}
+  .sidebar .name{margin-top:0}
+  .contact{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:4px 20px;border-top:0;margin-top:12px}
+  .contact li{display:flex;gap:8px;padding:4px 0}
+}
